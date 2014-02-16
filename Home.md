@@ -9,3 +9,6 @@ var ws = await server.AcceptWebSocketClientAsync();
 
 await ws.WriteAsync("Hi!");
 var response = await ws.ReadAsync();
+ ```
+
+[Asynchronous WebSocket server example](//github.com/vtortola/WebSocketListener/wiki/Asynchronous-WebSocket-server-example)
