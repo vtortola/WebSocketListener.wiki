@@ -11,4 +11,9 @@ await ws.WriteAsync("Hi!");
 var response = await ws.ReadAsync();
  ```
 
+* Ping/Pong behaviour is implemented but not tested.
+* Messages split across multiple frames are not supported at the moment.
+
 [Asynchronous WebSocket server example](//github.com/vtortola/WebSocketListener/wiki/Asynchronous-WebSocket-server-example)
+
+[Javascript WebSocket client example](//github.com/vtortola/WebSocketListener/wiki/Javascript-WebSocket-client-example)
