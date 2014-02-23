@@ -6,8 +6,9 @@ This is an implementation of an asynchronous WebSocket server using a TcpListene
  * It is fully asynchronous. During idle state, no thread should be blocked.
  * It has the Ping/Pong functionality built-in. It does not disconnect clients by timeout though.
  * It allows to send and receive messages as streams. A given stream represents a message, and once the message is read, that stream does not yield more data.
- * It handles partial frames transparently. The WebSocket specification states that a single message can be sent across multiple individual frames.
- * It handles interleaved control frames transparently. The WebSocket specification states that control frames can appear interleaved with data frames, including between partial frames of the same message.
+ * It can work with Text or Binary messages.
+ * It handles partial frames transparently. The WebSocket specification states that a single message can be sent across multiple individual frames. The message stream will allow to read all the message data, no matter if it was sent in a single or multiple frames.
+ * It handles interleaved control frames transparently. The WebSocket specification states that control frames can appear interleaved with data frames, including between partial frames of the same message. The message stream will allow to read just the message data, it will skip the control frames.
 
 This is a very simple example of an echo service:
 
