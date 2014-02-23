@@ -5,7 +5,7 @@ This is an implementation of an asynchronous **WebSocket server** using a `TcpLi
 
  * It can work with **Text or Binary** messages.
  * It is **fully asynchronous**. During idle state, no thread should be blocked.
- * It has the **Ping/Pong functionality built-in**. It does not disconnect clients by timeout though.
+ * It has the **Ping/Pong functionality built-in**. It does not detect half-open situations at this moment.
  * It allows to **send and receive messages as streams**. A given stream represents a message, and once the message is read, that stream does not yield more data. This allows integration with other .NET objects like `StreamReader` and `StreamWriter`.
  * Messages reads and writes are streamed.
  * It **handles partial frames transparently**. The WebSocket specification states that a single message can be sent across multiple individual frames. The message stream will allow to read all the message data, no matter if it was sent in a single or multiple frames.
