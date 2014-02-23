@@ -3,9 +3,9 @@ WebSocketListener
 
 This is an implementation of an asynchronous WebSocket server using a TcpListener. It does not use the "System.Net.WebSockets" namespace, and it does not need Internet Information Server 8, it should work in any operating system running Microsoft .NET 4.5. 
 
-The WebSocketListener class listen for clients, performs the HTTP negotiation and provides a WebSocketClient object.
+ * The WebSocketListener class listen for clients, performs the HTTP negotiation and provides a WebSocketClient object.
 
-The WebSocketClient class handles all the data framing
+ * The WebSocketClient class handles all the data framing
 
 ```cs
    var cancellationSource = new CancellationTokenSource();
