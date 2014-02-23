@@ -25,7 +25,7 @@ This is a very simple example of an echo service (loops omitted for simplicity):
    WebSocketClient client = await server.AcceptWebSocketClientAsync(cancellationToken);
 
    // once a client is connected, await a message
-   // the message will contain the header information, but not the content
+   // at this point, the message will contain the header information, but not the content
    WebSocketMessageReadStream messageReadStream = await client.ReadMessageAsync(cancellationToken);
 
    if(messageReadStream != null && messageReadStream.MessageType == WebSocketMessageType.Text)
