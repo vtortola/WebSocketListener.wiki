@@ -3,7 +3,7 @@ WebSocketListener
 
 ###### (early development stage)
 
-This is an implementation of an asynchronous **WebSocket server** using a `TcpListener`. It **does not use** the `System.Net.WebSockets` namespace, and it **does not need** Internet Information Server 8, it should work in any operating system running Microsoft .NET 4.5.
+`WebSocketListener` is a C# implementation of an asynchronous **WebSocket server** using a `TcpListener`. It **does not use** the `System.Net.WebSockets` namespace, and it **does not need** *Internet Information Server 8*, it should work in any operating system running *Microsoft .NET v4.5*.
 
  * It can work with **Text or Binary** messages.
  * It is **fully asynchronous**. During idle state, no thread should be blocked.
@@ -13,7 +13,7 @@ This is an implementation of an asynchronous **WebSocket server** using a `TcpLi
  * It **handles partial frames transparently**. The WebSocket specification states that a single message can be sent across multiple individual frames. The message stream will allow to read all the message data, no matter if it was sent in a single or multiple frames.
  * It **handles interleaved control frames transparently**. The WebSocket specification states that control frames can appear interleaved with data frames, including between partial frames of the same message. The message stream will allow to read just the message data, it will skip the control frames.
 
-Setting up a server and start listening for clients is very similar than a `TcpListener`. The `pingInterval` will define how often the server sends a "ping" control frames to clients (clients should reply with a "pong" control frame):
+Setting up a server and start listening for clients is very similar than a `TcpListener`. The `pingInterval` will define how often the server sends "ping" control frames to clients (clients should reply with a "pong" control frame):
 
 ```cs
    var local = new IPEndPoint(IPAddress.Parse("127.0.0.1"), 8001);
@@ -75,8 +75,13 @@ Once a message writer is created, regular .NET tools can be used to write in it:
 
 ```cs
    using (var sw = new StreamWriter(messageWriterStream, Encoding.UTF8))
+   {
       await sw.WriteAsync("Hello World!");
+      await sw.FlushAsync();
+   }
 ```    
+
+Please note that `WebSocketMessageWriteStream` and `WebSocketMessageReadStream` only support asynchronous operations, so calls to synchronous methods will throw a `NotSupportedException`.  Unfortunately, a `StreamWriter` would buffer some data, and will try to flush it when closing. If by the time you call `StreamWriter.Dispose` or `StreamWriter.Close` there is data on the buffer, it will try to flush it synchronously, causing an exception. Always flush asynchronously your data.
 
 Also binary messages:
 
