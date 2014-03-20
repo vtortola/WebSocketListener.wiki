@@ -12,7 +12,6 @@ How to obtain that certificate object is up to the caller, but this would be a l
 ```cs
 X509Store store = new X509Store(StoreName.My, StoreLocation.LocalMachine);
 store.Open(OpenFlags.ReadOnly);
-store.Certificates.Count.ToString();
 var certificate = store.Certificates[1];
 store.Close();
 ```
