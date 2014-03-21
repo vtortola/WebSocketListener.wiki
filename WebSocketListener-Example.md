@@ -138,7 +138,7 @@ static async Task HandleConnectionAsync(WebSocket ws, CancellationToken cancella
     }
 }
 ```
-This method, despite of its length (for demonstration purposes), just does:
+This method, despite of its length (for demonstration purposes), just does these:
  * awaits a new incoming message.
  * check if it is a text or binary message.
  * reverses it
