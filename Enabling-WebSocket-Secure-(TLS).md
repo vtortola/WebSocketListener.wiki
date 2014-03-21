@@ -1,4 +1,4 @@
-The WSS support is provided through a [custom connection extension](https://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-Extensions) named `WebSocketSecureConnectionExtension`.
+The WSS support is provided through a [custom per connection extension](https://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-Extensions) named `WebSocketSecureConnectionExtension`.
 
 It requires a certificate object, that will be used to secure the connection:
 ```cs
