@@ -1,8 +1,8 @@
 There are two extensibility points:
- * Connection extension: Allows to wrap the underlying connection stream. The [TLS extension](https://github.com/vtortola/WebSocketListener/wiki/Enabling-WebSocket-Secure-(TLS)) is a connection extension.
- * Message extension: Allows to wrap the message stream. The [Deflate compression extension](https://github.com/vtortola/WebSocketListener/wiki/Deflate-extension) is a message extension.
+ * Per Connection extension: Allows to wrap the underlying connection stream. The [TLS extension](https://github.com/vtortola/WebSocketListener/wiki/Enabling-WebSocket-Secure-(TLS)) is a connection extension.
+ * Per Message extension: Allows to wrap the message stream. The [Deflate compression extension](https://github.com/vtortola/WebSocketListener/wiki/Deflate-extension) is a message extension.
 
-### Connection Extensions
+### Per Connection Extensions
 Needs to fulfill the `IWebSocketConnectionExtension` contract:
 
 ```cs
@@ -19,7 +19,7 @@ And it need to be added to the `WebSocketListener` before start.
 server.ConnectionExtensions.RegisterExtension(new MyConnectionExtension());
 ```
 
-### Message Extensions
+### Per Message Extensions
 Needs to fulfill the `IWebSocketMessageExtension` contract:
 
 ```cs
