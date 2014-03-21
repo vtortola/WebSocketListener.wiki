@@ -7,23 +7,6 @@ WebSocketListener is available through NuGet:
 Install-Package vtortola.WebSockets
 ```
 
-#### Helpers
-These are just two methods that will help to simplify the logic:
-
-```cs
-static void Log(String line)
-{
-    Console.WriteLine(DateTime.Now.ToString("dd/MM/yyy hh:mm:ss.fff ") + line);
-}
-
-static String ReverseString(String s)
-{
-    if (String.IsNullOrWhiteSpace(s))
-        return s;
-    return new String(s.Reverse().ToArray());
-}
-```
-
 #### Setting the service up
 To start the server is needed to select an endpoint and optionally add custom configuration and extensions. In this case, a simple WebSocket at port 8005 will do:
 ```cs
