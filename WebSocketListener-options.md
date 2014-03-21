@@ -7,3 +7,5 @@ WebSocketListener accepts an object with several options:
  * **NegotiationTimeout** (`TimeSpan`): The timeout for the WebSocket handshake. Default: 5 seconds.
  * **WebSocketSendTimeout** (`TimeSpan`): The TCP send timeout. Default: 5 seconds.
  * **WebSocketReceiveTimeout** (`TimeSpan`): The TCP receive timeout. Default: 5 seconds.
+ * **SendBufferSize** (`Int32`): The send buffer. Default: 8192.
+ * **SubProtocols** (`String[]`): The allowed sub protocols. If the client requests a sub protocol, the first match from the request and this collection will be used, if there is not match an exception will be thrown cancelling the handshake.
