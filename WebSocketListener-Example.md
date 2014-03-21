@@ -8,7 +8,7 @@ Install-Package vtortola.WebSockets
 ```
 
 #### Setting the service up
-To start the server is needed to select an endpoint and optionally add custom configuration and extensions. In this case, a simple WebSocket at port 8005 will do:
+To start the server is needed to select an endpoint and optionally add [custom configuration](https://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-options) and [extensions](https://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-Extensions). In this case, a simple WebSocket at port 8005 will do:
 ```cs
 static void Main(string[] args)
 {
