@@ -7,13 +7,10 @@ These tests were aimed to find bottlenecks and/or memory leaks in the applicatio
 
 The tested application is the [Echo server](https://github.com/vtortola/WebSocketListener/tree/master/samples/EchoServer) included in the samples. It runs on the **Windows 7** box.
 
-The client application is a simple *Console* application that uses `System.Net.WebSockets.ClientWebSocket` to create multiple connections. It sends a `String`, waits for the result, compares and do the same again. It runs in the **Windows 2012** box.
+The client application is a simple *Console* application that uses `System.Net.WebSockets.ClientWebSocket` to create multiple connections. It runs in the **Windows 2012** box.
 
-##### ... wait a second... why is a server running as client, and a potential client running as server?
-`System.Net.WebSockets.ClientWebSocket` does not work on Windows 7, and I have no short or medium term plans of installing Windows 8 in my laptop. I didn't see the point of writing also a client library.
-
-##### ... also... since 'push' is the most attractive feature of WebSocket, shouldn't this be tested the other way around? the server send data and the client echoing it? 
-It doesn't really matter. The idea let the server do the minimal possible job in order to measure correctly the component behaviour.
+##### ...but... why is a server OS running as client, and a potential client OS running as server?
+`System.Net.WebSockets.ClientWebSocket` does not work on Windows 7, and I have no short or medium term plans of installing Windows 8 in my laptop.
 
 ### Test structure
 The tests shows these performance counters:
@@ -23,7 +20,12 @@ The tests shows these performance counters:
  * % Processor Time (yellow): processor time for the EchoServer process. It is the sum of the % time in all processors. The computer hosting the server has 8 logical processors.
  * Working Set (pink): Memory working set for the EchoServer process.
 
-The lines should be as parallel as possible, indicating that the resource consumption is stable.
+In the screenshots, the "Messages Out/sec" is not visible because it is overlapped with the "Messages In/sec". The lines should be as flat as possible, indicating that the resource consumption and throughput are stable.
+
+The client connects to the server and starts a loop that sends a message, waits for the result and loops again. The server just echoes the input back to the client.
+
+##### ... wait a second... shouldn't this be tested the other way around? since 'push' is the most attractive feature of WebSocket, shouldn´t the server send data and the client echoing it? 
+It doesn't really matter. The idea is to let the server do the minimal possible job in order to measure correctly the component throughput.
 
 ### Test 1: 275 Bytes Messages and 1000 concurrent clients
 This test lasted 30 minutes, using 1000 concurrent clients sending small messages of 275 Bytes each as fast as they can (they send and wait result before sending again anyway). The average throughput is around **30,188 messages/second**. That would make 30 messages/second per client in each direction:
