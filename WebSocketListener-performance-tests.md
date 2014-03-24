@@ -15,4 +15,6 @@ The client application is a simple *Console* application that uses `System.Net.W
 ##### ... also... since 'push' is the most attractive feature of WebSocket, shouldn't this be tested the other way around? the server send data and the client echoing it? 
 It doesn't really matter. The idea let the server do the minimal possible job in order to measure correctly the component behaviour.
 
-(In progress..)
+## WS:// with 1Kb messages and 4000 clients
+
+![](http://i.imgur.com/L0UlMw0.png)
