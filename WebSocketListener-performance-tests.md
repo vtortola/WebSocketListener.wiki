@@ -41,3 +41,11 @@ With `ws://` (ie: without TLS), it provided a throughput of around **11,140 mess
 #### Secure WebSocket (WSS://) 
 With `wss://` (ie: using TLS), it provided a throughput of around **10,640 messages/second up** and **10,640 messages/second down in** total. That would make 2.66 messages/second in each direction per client. So there is small processing delay when using TLS with this message length. 
 ![](http://i.imgur.com/f16LgZX.png)
+
+### Conclusion
+It seems the component is light and does not create much overhead. Anyway, if you have to face this amount of traffic I recommend you to load balance it across two or more servers. 
+
+Take a look on the [configuration parameters](https://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-options), and use testing to find your best configuation. I observed that:
+ * Small and massive messages have more impact on secure WebSocket connections.
+ * The parallel negotiations are very helpful when working with TLS.
+ * If the serve goes down with 5000 clients connected, the reconnection is going to be an ugly process.
