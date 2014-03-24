@@ -15,15 +15,24 @@ The client application is a simple *Console* application that uses `System.Net.W
 ##### ... also... since 'push' is the most attractive feature of WebSocket, shouldn't this be tested the other way around? the server send data and the client echoing it? 
 It doesn't really matter. The idea let the server do the minimal possible job in order to measure correctly the component behaviour.
 
-## 1Kb Messages and 4000 concurrent clients
+### Test structure
+The tests shows these performance counters:
+ * Messages In/sec (red): messages read per second.
+ * Messages Out/sec (blue): messages sent per second.
+ * Connected (green): number of clients connected.
+ * % Processor Time (yellow): processor time for the EchoServer process.
+ * Working Set (pink): Memory working set for the EchoServer process.
+
+The lines should be as parallel as possible, indicating that the resource consumption is stable.
+### Test 1: 1Kb Messages and 4000 concurrent clients
 These test are one hour run using 4000 clients sending messages of 1024 bytes length. The amount of data took almost the 100% of my 100Mbps bandwidth:
 
 ![](http://i.imgur.com/Bx3ZpRL.png)
 
-### WS://
-
+#### WS://
+With `ws://` (ie: without TLS), it provided a throughput of around **11,140 messages/second up** and **11,140 messages/second down** in total. That would make 2.75 messages/second in each direction per client. 
 ![](http://i.imgur.com/L0UlMw0.png)
 
-### WSS:// 
-
+#### WSS:// 
+With `wss://` (ie: using TLS), it provided a throughput of around **10,640 messages/second up** and **10,640 messages/second down in** total. That would make 2.66 messages/second in each direction per client. So there is small processing delay when using TLS with this message length. 
 ![](http://i.imgur.com/f16LgZX.png)
