@@ -26,11 +26,11 @@ The tests shows these performance counters:
 The lines should be as parallel as possible, indicating that the resource consumption is stable.
 
 ### Test 1: 275 Bytes Messages and 1000 concurrent clients
-This test is using 1000 concurrent clients sending small messages of 275 Bytes each as fast as it can. The average throughput is around **30,188 messages/second**. That would make 30 messages/second per client in each direction:
+This test lasted 30 minutes, using 1000 concurrent clients sending small messages of 275 Bytes each as fast as they can (they send and wait result before sending again anyway). The average throughput is around **30,188 messages/second**. That would make 30 messages/second per client in each direction:
 ![](http://i.imgur.com/uo2KdG1.png)
 
 ### Test 1: 1024 Bytes Messages and 4000 concurrent clients
-These test are one hour run using 4000 clients sending messages of 1024 bytes length. The amount of data took almost the 100% of my 100Mbps bandwidth:
+These test lasted one hour each, using 4000 clients sending messages of 1024 bytes length. The amount of data took almost the 100% of my 100Mbps bandwidth:
 
 ![](http://i.imgur.com/Bx3ZpRL.png)
 
