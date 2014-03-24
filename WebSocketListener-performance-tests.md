@@ -17,8 +17,8 @@ It doesn't really matter. The idea let the server do the minimal possible job in
 
 ### Test structure
 The tests shows these performance counters:
- * Messages In/sec (red): messages read per second.
- * Messages Out/sec (blue): messages sent per second.
+ * Messages In/sec (red): messages read per second. It is defined in the EchoServer application.
+ * Messages Out/sec (blue): messages sent per second. It is defined in the EchoServer application.
  * Connected (green): number of clients connected.
  * % Processor Time (yellow): processor time for the EchoServer process. It is the sum of the % time in all processors. The computer hosting the server has 8 logical processors.
  * Working Set (pink): Memory working set for the EchoServer process.
@@ -26,7 +26,7 @@ The tests shows these performance counters:
 The lines should be as parallel as possible, indicating that the resource consumption is stable.
 
 ### Test 1: 275 Bytes Messages and 1000 concurrent clients
-This test is using 1000 concurrent clients sending small messages of 275 Bytes each as fast as it can. The average throughput is around 30,188 messages/second. That would make 30 messages/second per client in each direction:
+This test is using 1000 concurrent clients sending small messages of 275 Bytes each as fast as it can. The average throughput is around **30,188 messages/second**. That would make 30 messages/second per client in each direction:
 ![](http://i.imgur.com/uo2KdG1.png)
 
 ### Test 1: 1024 Bytes Messages and 4000 concurrent clients
