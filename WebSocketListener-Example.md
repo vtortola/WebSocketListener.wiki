@@ -1,10 +1,9 @@
 This is a very simple example of a WebSocket server that just reverses whatever input it gets and returns it.
 
 #### Installing
-WebSocketListener is available through NuGet:
-
+[WebSocketListener is available through NuGet](https://www.nuget.org/packages/vtortola.WebSocketListener/)
 ```
-Install-Package vtortola.WebSockets
+PM> Install-Package vtortola.WebSocketListener
 ```
 
 #### Setting the service up
