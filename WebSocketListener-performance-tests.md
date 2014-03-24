@@ -49,4 +49,4 @@ It seems the component is light and does not create much overhead. Anyway, if yo
 Take a look on the [configuration parameters](https://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-options), and use testing to find your best configuation. I observed that:
  * Small and massive messages have more impact on secure WebSocket connections.
  * The parallel negotiations are very helpful when working with TLS.
- * If the serve goes down with 5000 clients connected, the reconnection is going to be an ugly process.
+ * If the server goes down with 5000 clients connected, the reconnection is going to be an ugly process.
