@@ -29,10 +29,10 @@ These test are one hour run using 4000 clients sending messages of 1024 bytes le
 
 ![](http://i.imgur.com/Bx3ZpRL.png)
 
-#### WS://
+#### Normal WebSocket (WS://)
 With `ws://` (ie: without TLS), it provided a throughput of around **11,140 messages/second up** and **11,140 messages/second down** in total. That would make 2.75 messages/second in each direction per client. 
 ![](http://i.imgur.com/L0UlMw0.png)
 
-#### WSS:// 
+#### Secure WebSocket (WSS://) 
 With `wss://` (ie: using TLS), it provided a throughput of around **10,640 messages/second up** and **10,640 messages/second down in** total. That would make 2.66 messages/second in each direction per client. So there is small processing delay when using TLS with this message length. 
 ![](http://i.imgur.com/f16LgZX.png)
