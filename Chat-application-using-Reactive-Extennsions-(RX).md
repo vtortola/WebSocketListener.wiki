@@ -18,7 +18,7 @@ Observable.FromAsync(server.AcceptWebSocketAsync)
           .Subscribe(chatSessionObserver);
 ```
 
-`ReadDynamicAsync` is an extension method for `vtortola.WebSockets.WebSocket` that allows to read a message serialized in JSON as a dynamic object.
+`ReadDynamicAsync` is an extension method for `vtortola.WebSockets.WebSocket` that allows to read a message serialized in JSON as a dynamic object asynchronously.
 
 ```cs
 public static async Task<dynamic> ReadDynamicAsync(this WebSocket ws, CancellationToken cancel)
