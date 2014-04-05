@@ -49,4 +49,4 @@ The `ChatSessionObserver` is subscribed to new chat sessions, and is responsible
   }
 ```
 
-`ChatJoinMessageHandler` handles joins and leaves, and `ChatMessageHandler` broadcast chat messages to the right rooms.
+`ChatJoinMessageHandler` handles joins and leaves, and `ChatMessageHandler` broadcasts chat messages to the right rooms.
