@@ -125,3 +125,5 @@ This method, despite of its length (for demonstration purposes), just does these
  * check if it is a text or binary message.
  * reverses it
  * sends it back. 
+
+You may like to take a look on the [Rx Chat Server sample](https://github.com/vtortola/WebSocketListener/wiki/Chat-application-using-Reactive-Extennsions-(RX)), a chat server implemented with WebSocketListener and the Reactive Extensions.
