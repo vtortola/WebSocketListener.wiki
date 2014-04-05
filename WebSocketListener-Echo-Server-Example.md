@@ -126,4 +126,6 @@ This method, despite of its length (for demonstration purposes), just does these
  * reverses it
  * sends it back. 
 
-You may like to take a look on the [Rx Chat Server sample](https://github.com/vtortola/WebSocketListener/wiki/Chat-application-using-Reactive-Extennsions-(RX)), a chat server implemented with WebSocketListener and the Reactive Extensions.
+You may like to take a look on the [Rx Chat Server sample](https://github.com/vtortola/WebSocketListener/wiki/Chat-application-using-Reactive-Extennsions-(RX)), a chat server implemented with WebSocketListener and the Reactive Extensions:
+
+![](https://camo.githubusercontent.com/f2c8ef1e82d50e5f2978b56c211d0ff31c00df5a/687474703a2f2f692e696d6775722e636f6d2f4b4963654d694e2e706e67)
