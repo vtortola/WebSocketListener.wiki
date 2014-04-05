@@ -1,4 +1,4 @@
-This is an example of how to use [Reactive Extensions (RX)](http://msdn.microsoft.com/en-us/library/hh242985(v=vs.103).aspx) to create a very simple chat server. The app also uses dynamic objects (`System.Dynamic`) and JSON serialization.
+[Rx WebSocket Chat](https://github.com/vtortola/WebSocketListener/tree/master/samples/RxWebSocketChat) is an example of how to use [Reactive Extensions (RX)](http://msdn.microsoft.com/en-us/library/hh242985(v=vs.103).aspx) to create a very simple chat server. The app also uses dynamic objects (`System.Dynamic`) and JSON serialization.
 
 ![](http://i.imgur.com/KIceMiN.png)
 
