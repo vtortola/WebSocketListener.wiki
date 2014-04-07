@@ -8,9 +8,9 @@ It **does not use** the Microsoft's `System.Net.WebSockets` namespace. It should
 **WebSocketListener** has been designed to provide WebSocket connectivity to other applications, in the same way that `System.Net.TcpListener` provides TCP connectivity. It is not a communication framework on its own and it does not provide any kind of publisher/subscriber pattern or reliable messaging beyond TCP.
 
  * It can work with both **Text or Binary** messages.
- * It supports `wss://`(secure). [More info] (://github.com/vtortola/WebSocketListener/wiki/Enabling-WebSocket-Secure-(TLS)).
- * It supports per-message deflate compression. [More info] (://github.com/vtortola/WebSocketListener/wiki/Deflate-extension).
- * It is **extensible**. [More info](://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-Extensions).
+ * It supports `wss://`(secure). [More info] (http://github.com/vtortola/WebSocketListener/wiki/Enabling-WebSocket-Secure-(TLS)).
+ * It supports per-message deflate compression. [More info] (http://github.com/vtortola/WebSocketListener/wiki/Deflate-extension).
+ * It is **extensible**. [More info](//github.com/vtortola/WebSocketListener/wiki/WebSocketListener-Extensions).
  * It is **asynchronous**. 
  * It has the **Ping/Pong** functionality **built-in**.
  * It detects and disconnects **half open connections**.
