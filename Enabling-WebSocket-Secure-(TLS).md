@@ -31,6 +31,6 @@ server.ConnectionExtensions.RegisterExtension(new WebSocketSecureConnectionExten
 Tune the option values to find the config that works out better for you. 
 
 ### Notes
- * Remember to change the port number to a one different to the one you used for not secure connections.
- * Remember to use the hostname indicated in the certificate and not the IP.
- * If you are using a self-signed certificate, use it for HTTPS so you can see the dialog for accepting that certificate.
+ * Remember to change the port number to a one different to the one you used for not secure connections. Some browsers get confused if suddenly a port becomes secure or viceversa.
+ * Remember to use the hostname indicated in the certificate to connect and not the IP.
+ * If you are using a self-signed certificate, use it for HTTPS so you can see the dialog for accepting that certificate. When accessing via `WSS://` there is not certificate acceptance dialog, it will just fail to connect.
