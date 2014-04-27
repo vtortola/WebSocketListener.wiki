@@ -7,7 +7,7 @@ This extension **does not support context takeover**, and so it is indicated in 
 
  * **Do I have to do anything?** No. The extension will let the client know that the context takeover is not supported during the websocket negotiation. It should work just fine.
 
- * **Should I use it** If you are sending big text payloads (JSON, HTML fragments, text, etc...) probably yes. If you are sending small *delta* messages (small updates), maybe not. You should try and see if it yields any benefit for your particular case. 
+ * **Should I use it?** If you are sending big text payloads (JSON, text, etc...) probably yes. If you are sending small *delta* messages (small updates), maybe not. You should try and see if it yields any benefit for your particular case. 
 
 It is on the `vtortola.WebSockets.Deflate.dll` assembly, and it is called `WebSocketDeflateExtension`. It needs to be added to the `WebSocketListener` before start:
 
