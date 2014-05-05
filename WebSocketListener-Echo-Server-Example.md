@@ -21,7 +21,7 @@ static void Main(string[] args)
 
     Log("Reverse Echo Server started at " + endpoint.ToString());
 
-    var task = AcceptWebSocketClientsAsync(server, cancellation.Token);
+    var task = Task.Run(() => AcceptWebSocketClients(server, cancellation.Token));
 
     Console.ReadKey(true);
     Log("Server stoping");
@@ -38,14 +38,13 @@ Accepting clients must happen inside a loop and wrapped in a `try\catch` to ensu
 ```cs
 static async Task AcceptWebSocketClientsAsync(WebSocketListener server, CancellationToken token)
 {
-    await Task.Yield();
     while (!token.IsCancellationRequested)
     {
         try
         {
             var ws = await server.AcceptWebSocketAsync(token);
-            if (ws == null)
-                continue; // server stopping
+            if (ws != null)
+                Task.Run(()=>HandleConnectionAsync(ws, token));
 
             HandleConnectionAsync(ws, token);
         }
@@ -66,7 +65,6 @@ In this specific case, the server reacts to the incoming input and yields an out
 ```cs
 static async Task HandleConnectionAsync(WebSocket ws, CancellationToken cancellation)
 {
-    await Task.Yield();
     try
     {
         while (ws.IsConnected && !cancellation.IsCancellationRequested)
