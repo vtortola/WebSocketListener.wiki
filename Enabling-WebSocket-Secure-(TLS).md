@@ -26,6 +26,7 @@ var options = new WebSocketListenerOptions()
 }
 
 WebSocketListener server = new WebSocketListener(endpoint, options);
+server.Standards.RegisterStandard(new vtortola.WebSockets.Rfc6455.WebSocketFactoryRfc6455(server));
 server.ConnectionExtensions.RegisterExtension(new WebSocketSecureConnectionExtension(certificate));
 ```
 Tune the option values to find the config that works out better for you. 
