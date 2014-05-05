@@ -21,5 +21,5 @@ WebSocketListener accepts an object with several options:
  * **BufferManager** (`BufferManager`): This property allows to set a [BufferManager](http://msdn.microsoft.com/en-us/library/system.servicemodel.channels.buffermanager.aspx) that will be responsible of creating the memory associated with each WebSocket connection. Each connection uses a single `Byte[]` for different purpose data buffers, allocating/releasing this memory may be an issue (i.e.: making the GC to work too much) if your clients connect/disconnect too often. Always indicate **SendBufferSize** + 1KB. For example, if your **SendBufferSize** is 8KB, and your expected connection average is about 2000 clients, you may use:
 
 ```cs
-BufferManager = BufferManager.CreateBufferManager((8192 + 1024)* 2000, 8192 + 1024)
+BufferManager = BufferManager.CreateBufferManager((8192 + 1024) * 2000, 8192 + 1024)
 ```
