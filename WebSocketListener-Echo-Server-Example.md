@@ -61,7 +61,7 @@ static async Task AcceptWebSocketClientsAsync(WebSocketListener server, Cancella
 ```HandleConnectionAsync``` is an asynchronous method that is not awaited. It handles the incoming client in a background thread and allows ```AcceptWebSocketAsync``` to quickly await more clients.
 
 #### Processing input
-In this specific case, the server reacts to the incoming input and yields an output, so the right thing to do is to await messages, process (reverse in this case) them and return them.
+In this specific case, the server reacts to the incoming input and yields an output.
 ```cs
 static async Task HandleConnectionAsync(WebSocket ws, CancellationToken cancellation)
 {
