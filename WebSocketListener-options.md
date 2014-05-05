@@ -18,7 +18,7 @@ WebSocketListener accepts an object with several options:
 
  * **SubProtocols** (`String[]`): The allowed sub protocols. If the client requests a sub protocol, the first match from the request and this collection will be used, if there is not match an exception will be thrown cancelling the handshake. Default: `String[0]`.
 
- * **BufferManager** (`BufferManager`): This property allows to set a [BufferManager](http://msdn.microsoft.com/en-us/library/system.servicemodel.channels.buffermanager.aspx) that will be responsible of creating the memory associated with each WebSocket connection. Each connection uses a single `Byte[]` for different purpose data buffers, allocating/releasing this memory may be an issue if your clients connect/disconnect too often. Always indicate **SendBufferSize** + 1KB. For example, if your **SendBufferSize** is 8KB, and your expected connection average is about 2000 clients, you may use:
+ * **BufferManager** (`BufferManager`): This property allows to set a [BufferManager](http://msdn.microsoft.com/en-us/library/system.servicemodel.channels.buffermanager.aspx) that will be responsible of creating the memory associated with each WebSocket connection. Each connection uses a single `Byte[]` for different purpose data buffers, allocating/releasing this memory may be an issue (making the GC to work too much) if your clients connect/disconnect too often. Always indicate **SendBufferSize** + 1KB. For example, if your **SendBufferSize** is 8KB, and your expected connection average is about 2000 clients, you may use:
 
 ```cs
 BufferManager = BufferManager.CreateBufferManager((8192 + 1024)* 2000, 8192 + 1024)
