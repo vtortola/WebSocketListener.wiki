@@ -1,4 +1,4 @@
-If the ```WebSocket``` implementation fulfill the contract ```IWebSocketLatencyMeasure``` it exposes a ```Latency``` property that tells the latency of the last ping. ```WebSocketFactoryRfc6455``` fulfills this contract.
+If the ```WebSocket``` implementation fulfill the contract ```IWebSocketLatencyMeasure```, it exposes a ```Latency``` property that tells the latency of the last ping. ```WebSocketFactoryRfc6455``` fulfills this contract.
 
 Latency is measured using the ping/pong frames. Each ping frame contains a timestamp and the latency will be the half of the difference between that timestamp and the time when the pong arrives. 
 
