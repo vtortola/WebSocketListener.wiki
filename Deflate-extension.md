@@ -12,5 +12,7 @@ This extension **does not support context takeover**, and so it is indicated in 
 It is on the `vtortola.WebSockets.Deflate.dll` assembly, and it is called `WebSocketDeflateExtension`. It needs to be added to the `WebSocketListener` before start:
 
 ```cs
-server.MessageExtensions.RegisterExtension(new WebSocketDeflateExtension());
+var rfc6455 = new vtortola.WebSockets.Rfc6455.WebSocketFactoryRfc6455(server);
+rfc6455.MessageExtensions.RegisterExtension(new WebSocketDeflateExtension());
+server.Standards.RegisterStandard(rfc6455);
 ```
