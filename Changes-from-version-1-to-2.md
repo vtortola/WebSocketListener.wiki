@@ -28,7 +28,7 @@ using (var messageWriter = ws.CreateMessageWriter(WebSocketMessageType.Text))
 }
 ```
 
-* It now [measures latency](//github.com/vtortola/WebSocketListener/wiki/Measuring-WebSockets-connection-latency). If the WebSocket implementation fulfill the contract ```IWebSocketLatencyMeasure``` it exposes a ```Latency``` property that tells the latency of the last ping. ``` WebSocketFactoryRfc6455``` fulfills this contract.
+* It now [measures latency](//github.com/vtortola/WebSocketListener/wiki/Measuring-WebSockets-connection-latency). If the WebSocket implementation fulfill the contract ```IWebSocketLatencyMeasure```, it will expose a ```Latency``` property that tells the latency of the last ping. ``` WebSocketFactoryRfc6455``` implementation fulfills this contract.
 
 * BufferManager: Now in the [options](//github.com/vtortola/WebSocketListener/wiki/WebSocketListener-options), it is possible to pass a [BufferManager](http://msdn.microsoft.com/en-us/library/system.servicemodel.channels.buffermanager.aspx) object, that will be used to instantiate the ```Byte[]``` each WebSocket uses.
 
