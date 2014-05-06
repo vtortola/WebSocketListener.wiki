@@ -7,7 +7,7 @@ var rfc6455 = new vtortola.WebSockets.Rfc6455.WebSocketFactoryRfc6455(server);
 server.Standards.RegisterImplementation(rfc6455);
 ```
 
-* Message extensions are now appended to the WebSocket implementations, rather than in the listener itself, so it is possible to enable different extensions for each WebSocket implementation.
+* [Message extensions](https://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-Extensions) are now appended to the WebSocket implementations, rather than in the listener itself, so it is possible to enable different extensions for each WebSocket implementation.
 
 ```cs
 var rfc6455 = new vtortola.WebSockets.Rfc6455.WebSocketFactoryRfc6455(server);
