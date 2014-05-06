@@ -1,10 +1,11 @@
 These are the changes in the API since version 1.1.1:
 
-* It now [supports different WebSocket protocol versions](//github.com/vtortola/WebSocketListener/wiki/Multiple-WebSocket-standard-support). It is needed to add the protocol support:
+* It now [supports different WebSocket protocol versions simultaneously](//github.com/vtortola/WebSocketListener/wiki/Multiple-WebSocket-standard-support). Now the listener requires that at least one standard is registered before start:
 
 ```cs
 var rfc6455 = new vtortola.WebSockets.Rfc6455.WebSocketFactoryRfc6455(server);
 server.Standards.RegisterImplementation(rfc6455);
+server.Start();
 ```
 
 * [Message extensions](//github.com/vtortola/WebSocketListener/wiki/WebSocketListener-Extensions) are now appended to the WebSocket implementations, rather than in the listener itself, so it is possible to enable different extensions for each WebSocket implementation.
