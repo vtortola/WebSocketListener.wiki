@@ -1,6 +1,6 @@
 These are the changes in the API since version 1.1.1:
 
-* It now supports different WebSocket protocol versions. It is needed to add the protocol support:
+* It now [supports different WebSocket protocol versions](https://github.com/vtortola/WebSocketListener/wiki/Multiple-WebSocket-standard-support). It is needed to add the protocol support:
 
 ```cs
 var rfc6455 = new vtortola.WebSockets.Rfc6455.WebSocketFactoryRfc6455(server);
