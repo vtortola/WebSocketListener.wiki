@@ -1,4 +1,4 @@
-```WebSocketListener``` can work with multiple implementation of the protocol at the same time. The negotiation ensures that each client connect to the implementation it supports or fails the negotiation.
+```WebSocketListener``` can work with multiple implementation of the protocol simultaneously. The negotiation ensures that each client connect to the implementation it supports or fail if the version requested is not supported.
 
 To add an implementation, a class derived from ```vtortola.WebSockets.WebSocketFactory``` must be created, and registered in the listener before start:
 
