@@ -21,7 +21,7 @@ static void Main(string[] args)
 
     Log("Reverse Echo Server started at " + endpoint.ToString());
 
-    var task = Task.Run(() => AcceptWebSocketClients(server, cancellation.Token));
+    var task = Task.Run(() => AcceptWebSocketClientsAsync(server, cancellation.Token));
 
     Console.ReadKey(true);
     Log("Server stoping");
@@ -69,7 +69,7 @@ static async Task HandleConnectionAsync(WebSocket ws, CancellationToken cancella
     {
         while (ws.IsConnected && !cancellation.IsCancellationRequested)
         {
-             String msg = await ws.ReadStringAsync(token).ConfigureAwait(false);
+             String msg = await ws.ReadStringAsync(cancellation).ConfigureAwait(false);
              ws.WriteString(msg);
         }
     }
