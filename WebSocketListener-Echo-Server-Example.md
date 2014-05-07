@@ -45,8 +45,6 @@ static async Task AcceptWebSocketClientsAsync(WebSocketListener server, Cancella
             var ws = await server.AcceptWebSocketAsync(token);
             if (ws != null)
                 Task.Run(()=>HandleConnectionAsync(ws, token));
-
-            HandleConnectionAsync(ws, token);
         }
         catch(Exception aex)
         {
