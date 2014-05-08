@@ -31,7 +31,7 @@ static void Main(string[] args)
 }
 ```
 
-`AcceptWebSocketClientsAsync` is an asynchronous method but it is not being *awaited*, it is executed in the background. We keep the reference to the task to wait for all clients to close before shutdown the process.
+`AcceptWebSocketClientsAsync` is an asynchronous method but it is not being *awaited*, it is executed in the background. We keep the reference to the task to wait for the listener to stop accepting before shutdown the process.
 
 #### Processing client requests
 Accepting clients must happen inside a loop and wrapped in a `try\catch` to ensure that clients are accepted continuously:
