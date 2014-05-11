@@ -8,3 +8,5 @@ To make `WebSocketListener` work in your MonoDevelop solution you will need the 
  4. Ensure you have [NuGet for MonoDevelop](https://github.com/mrward/monodevelop-nuget-addin).
  5. Use it to install [TPL Dataflow](https://www.nuget.org/packages/Microsoft.Tpl.Dataflow/).
  6. It should work now.
+
+Thanks to [Matt Ward for the trick](http://stackoverflow.com/a/23591322/307976). 
