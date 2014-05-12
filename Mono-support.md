@@ -1,6 +1,6 @@
 ![](http://mono-project.com/skins/MonoWaveWide/images/mp-mono-logo.png)
 
-`WebSocketListener` works well with Mono, but it needs a little adjustment. Because it uses the [TPL Dataflow library](http://msdn.microsoft.com/en-us/library/hh228603(v=vs.110).aspx), it requires the `System.Diagnostics.Tracing` assembly that is not shipped by default in all Mono installations.
+`WebSocketListener` works well with Mono, but it needs a small aid. Because it uses the [TPL Dataflow library](http://msdn.microsoft.com/en-us/library/hh228603(v=vs.110).aspx), it requires the `System.Diagnostics.Tracing` assembly that is not shipped by default in all Mono installations.
 
 There is an [example of a working MonoDevelop solution with WebSocketListener](//github.com/vtortola/WebSocketListener/tree/master/samples/MonoEchoServer) in the [samples](//github.com/vtortola/WebSocketListener/wiki/WebSocketListener-Samples).
 
