@@ -19,7 +19,7 @@ static void Main(string[] args)
     server.Standards.RegisterStandard(rfc6455);
     server.Start();
 
-    Log("Reverse Echo Server started at " + endpoint.ToString());
+    Log("Echo Server started at " + endpoint.ToString());
 
     var task = Task.Run(() => AcceptWebSocketClientsAsync(server, cancellation.Token));
 
