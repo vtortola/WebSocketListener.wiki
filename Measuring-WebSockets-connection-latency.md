@@ -6,7 +6,7 @@ You can for example, get the current latency after each read.
 
 ```cs
 IWebSocketLatencyMeasure l = webSocket as IWebSocketLatencyMeasure;
-while (webSocket .IsConnected)
+while (webSocket.IsConnected)
 {
    String msg = await ws.ReadStringAsync(token).ConfigureAwait(false);
    ProcessMessage(msg);
