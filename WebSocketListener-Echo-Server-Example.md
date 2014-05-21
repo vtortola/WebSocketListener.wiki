@@ -42,7 +42,7 @@ static async Task AcceptWebSocketClientsAsync(WebSocketListener server, Cancella
     {
         try
         {
-            var ws = await server.AcceptWebSocketAsync(token);
+            var ws = await server.AcceptWebSocketAsync(token).ConfigureAwait(false);
             if (ws != null)
                 Task.Run(()=>HandleConnectionAsync(ws, token));
         }
@@ -68,7 +68,8 @@ static async Task HandleConnectionAsync(WebSocket ws, CancellationToken cancella
         while (ws.IsConnected && !cancellation.IsCancellationRequested)
         {
              String msg = await ws.ReadStringAsync(cancellation).ConfigureAwait(false);
-             ws.WriteString(msg);
+             if(msg != null)
+                 ws.WriteString(msg);
         }
     }
     catch (Exception aex)
