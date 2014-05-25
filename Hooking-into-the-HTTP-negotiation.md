@@ -19,7 +19,7 @@ new WebSocketListenerOptions()
     SubProtocols = new[] { "text" },
     OnHttpNegotiation = (request, response)=>
     {
-        if(!request.Cookies.OfType<Cookie>().Any(c=> c.Name == "ConnectionId"))
+        if(request.Cookies["ConnectionId"] == null)
             response.Cookies.Add(new Cookie("ConnectionId", Guid.NewGuid().ToString()));
     }
 }
