@@ -40,11 +40,11 @@ new WebSocketListenerOptions()
     PingTimeout = TimeSpan.FromSeconds(2), 
     SubProtocols = new[] { "text" },
     OnHttpNegotiation = (request, response)=>
-        {
-            var authCookie = request.Cookies[".ASPXAUTH"];
-            if(authCookie == null || !IsAuthCookieValid(authCookie.Value))
-                response.Status = HttpStatusCode.Unauthorized;
-        }
+    {
+        var authCookie = request.Cookies[".ASPXAUTH"];
+        if(authCookie == null || !IsAuthCookieValid(authCookie.Value))
+            response.Status = HttpStatusCode.Unauthorized;
+    }
 }
 ```
 
