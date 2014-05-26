@@ -8,6 +8,8 @@ void OnHttpNegotiationDelegate(WebSocketHttpRequest request, WebSocketHttpRespon
 
 The handler will be executed as part of the HTTP negotiation process. Keep in mind that the HTTP negotiations happen in parallel, so if you introduce a mutual exclusion element (like a `lock`) in the handler, you will probably reduce the connection rate.
 
+Please note that cookies are not sent when using an IP address as connection target.
+
 ### Examples
 
 #### Identifying the connection with cookies
