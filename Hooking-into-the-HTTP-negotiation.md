@@ -6,7 +6,7 @@ The only thing you need is to provide a handler of this type in the configuratio
 void OnHttpNegotiationDelegate(WebSocketHttpRequest request, WebSocketHttpResponse response)
 ``` 
 
-The handler will be executed as part of the HTTP negotiation process.
+The handler will be executed as part of the HTTP negotiation process. Keep in mind that the HTTP negotiations happen in parallel, so if you introduce a mutual exclusion element (like a `lock`) in the handler, you will probably reduce the connection rate.
 
 ### Examples
 
