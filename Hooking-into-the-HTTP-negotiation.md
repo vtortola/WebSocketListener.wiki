@@ -15,7 +15,7 @@ The handler will be executed as part of the HTTP negotiation process. Keep in mi
 ```cs
 new WebSocketListenerOptions() 
 { 
-    PingTimeout = TimeSpan.FromSeconds(2), 
+    PingTimeout = TimeSpan.FromSeconds(10), 
     SubProtocols = new[] { "text" },
     OnHttpNegotiation = (request, response)=>
     {
@@ -37,7 +37,7 @@ if (cookie == null || !Guid.TryParse(cookie.Value, out connectionId))
 ```cs
 new WebSocketListenerOptions() 
 { 
-    PingTimeout = TimeSpan.FromSeconds(2), 
+    PingTimeout = TimeSpan.FromSeconds(10), 
     SubProtocols = new[] { "text" },
     OnHttpNegotiation = (request, response)=>
     {
