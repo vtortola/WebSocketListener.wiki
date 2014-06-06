@@ -1,4 +1,4 @@
-This is a very simple example of a WebSocket server that just echos whatever input it gets.
+This is a very simple example of a WebSocket server that just echoes whatever input it gets.
 
 #### Installing
 [WebSocketListener is available through NuGet](https://www.nuget.org/packages/vtortola.WebSocketListener/)
