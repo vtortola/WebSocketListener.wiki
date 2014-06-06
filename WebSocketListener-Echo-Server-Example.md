@@ -84,9 +84,9 @@ static async Task HandleConnectionAsync(WebSocket ws, CancellationToken cancella
     }
 }
 ```
-This method just does:
+This method just:
  * awaits a new incoming message.
- * check if it is a text or binary message.
+ * checks if it is a text or binary message.
  * sends it back. 
 
 You may like to take a look on the [Rx Chat Server sample](https://github.com/vtortola/WebSocketListener/wiki/Chat-application-using-Reactive-Extennsions-(RX)), a chat server implemented with WebSocketListener and the Reactive Extensions:
