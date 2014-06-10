@@ -10,7 +10,7 @@ The tested application is the [Echo server](https://github.com/vtortola/WebSocke
 The client application is a simple *Console* application that uses `System.Net.WebSockets.ClientWebSocket` to create multiple connections. It runs in the **Windows 2012** box.
 
 ##### ...but... why is a server OS running as client, and a potential client OS running as server?
-`System.Net.WebSockets.ClientWebSocket` does not work on Windows 7, and I have no short or medium term plans of installing Windows 8 in my laptop.
+`System.Net.WebSockets.ClientWebSocket` does not work on Windows 7, and I have no short or medium term plans for installing Windows 8 in my laptop.
 
 ### Test structure
 The tests shows these performance counters:
