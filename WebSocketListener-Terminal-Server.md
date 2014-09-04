@@ -13,7 +13,7 @@ The application is structured in the following way:
 
  * A console application that acts as backend.
   * It is based on [MassTransit](http://masstransit-project.com/).
-  * Uses **WebSocketListener **as communication endpoint.
+  * Uses **WebSocketListener** as communication endpoint.
   * Uses `cmd.exe` processes to create command terminal sessions.
   * Uses `System.Management.Automation` to create PowerShell terminal sessions.
 
