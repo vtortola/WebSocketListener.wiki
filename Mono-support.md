@@ -1,4 +1,4 @@
-![](http://mono-project.com/skins/MonoWaveWide/images/mp-mono-logo.png)
+![](http://vtortola.github.io/WebSocketListener/images/mono.png)
 
 `WebSocketListener` works well with Mono, but it needs a small aid. Because it uses the [TPL Dataflow library](http://msdn.microsoft.com/en-us/library/hh228603(v=vs.110).aspx), it requires the `System.Diagnostics.Tracing` assembly that is not shipped by default in all Mono installations.
 
