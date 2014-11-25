@@ -1,3 +1,5 @@
+> Performance has improved around a 15% since I wrote this article. I will try to find time to update these tests results.
+
 These tests were aimed to find bottlenecks and/or memory leaks in the application, to ensure that the component does not cause any excessive overhead or block.
 
 ### The testing environment
