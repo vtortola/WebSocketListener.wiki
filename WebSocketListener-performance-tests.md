@@ -9,7 +9,7 @@ These tests were aimed to find bottlenecks and/or memory leaks in the applicatio
 
 The tested application is the [Echo server](https://github.com/vtortola/WebSocketListener/tree/master/samples/EchoServer) included in the samples. It runs on the **Windows 7** box.
 
-The client application is a simple *Console* application that uses `System.Net.WebSockets.ClientWebSocket` to create multiple connections. It runs in the **Windows 2012** box.
+The client application is a [simple *Console* application](https://github.com/vtortola/WebSocketEchoLoadGenerator) that uses `System.Net.WebSockets.ClientWebSocket` to create multiple connections. It runs in the **Windows 2012** box.
 
 ##### ...but... why is a server OS running as client, and a potential client OS running as server?
 `System.Net.WebSockets.ClientWebSocket` does not work on Windows 7, and I have no short or medium term plans for installing Windows 8 in my laptop.
