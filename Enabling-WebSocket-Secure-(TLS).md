@@ -31,6 +31,8 @@ server.ConnectionExtensions.RegisterExtension(new WebSocketSecureConnectionExten
 ```
 Tune the option values to find the config that works out better for you. 
 
+`WebSocketSecureConnectionExtension` also provides a constructor overload that allows to pass a `RemoteCertificateValidationCallback` to validate client's certificates.
+
 ### Notes
  * Remember to change the port number to a one different to the one you used for not secure connections. Some browsers get confused if suddenly a port becomes secure or viceversa.
  * Remember to use the hostname indicated in the certificate to connect and not the IP.
