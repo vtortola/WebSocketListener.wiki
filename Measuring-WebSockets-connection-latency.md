@@ -18,3 +18,5 @@ while (webSocket.IsConnected)
 Or you can just have a independent thread to check the current latency of each thread.
 
 Latency measurement depends on the [Ping functionality](https://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-options), if you disable the ping, the latency will be 0.
+
+[PingMode](//github.com/vtortola/WebSocketListener/wiki/WebSocketListener-options) must be set to `PingModes.LatencyControl` in order to this to work. If you choose to use `PingModes.BandwidthControl`, this feature won't work.
