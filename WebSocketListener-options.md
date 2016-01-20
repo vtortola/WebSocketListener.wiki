@@ -2,6 +2,8 @@ WebSocketListener accepts an object with several options:
 
  * **PingTimeout** (`TimeSpan`): The amount of time the WebSocket will wait without receiving a "ping" response ("pong") before disconnecting by inactivity. "Pings" are sent with a  *PingTimeout/3* interval. Default: 5 seconds. Can be disabled by setting `Timeout.InfiniteTimeSpan`.
 
+ * **PingMode** (`PingModes`): There are two main strategies, the default `PingModes.LatencyControl` that sends ping frames with time frames in a regular interval and calculates the [latency of the connection](//github.com/vtortola/WebSocketListener/wiki/Measuring-WebSockets-connection-latency) with those. The alternative `PingModes.BandwidthSaving` that only sends empty ping frames when the connection has been inactive for portion of the `PingTimeout`, and do not calculate [connection latency](//github.com/vtortola/WebSocketListener/wiki/Measuring-WebSockets-connection-latency).
+
  * **NegotiationQueueCapacity** (`Int32`): The amount of TCP connections that are accepted and queued before doing the WebSocket handshake. Default: `Environment.ProcessorCount * 10`
 
  * **TcpBacklog** (`Int32?`): The TCP backlog. If `null` it will use the platform default. Default: `null`.
