@@ -24,8 +24,6 @@ WebSocketListener accepts an object with several options:
 
 * **UseNagleAlgorithm** (`Boolean?`): Allows to enable/disable the [Nagle's Algorithm](http://en.wikipedia.org/wiki/Nagle's_algorithm). This algorithm, enabled by default in Windows sockets, increases bandwidth efficiency at the expense of latency. If your application uses small messages and has [real time needs](http://en.wikipedia.org/wiki/Nagle's_algorithm#Interactions_with_real-time_systems), you may consider disabling it. Use with care, and always do some analysis to ensure you are not making things worse. Default: `null` (will preserve system default).
 
-* **UseDualStackSocket** (`Boolean`): When `true` enables the component to bind to both IPv4 and IPv6 addresses. This setting is ignored in Mono since it is not supported by it. Default: `false`.
-
 * **BufferManager** (`BufferManager`): This property allows to set a [BufferManager](http://msdn.microsoft.com/en-us/library/system.servicemodel.channels.buffermanager.aspx) that will be responsible of creating the memory associated with each WebSocket connection. Each connection uses a single `Byte[]` for different purpose data buffers, allocating/releasing this memory may be an issue if your clients connect/disconnect too often (i.e.: making the GC to work too much). Its default value is `null`, what means that buffers will be created in the traditional way. Always set **SendBufferSize** + 1KB. For example, if your **SendBufferSize** is 8KB, and your expected connection average is about 2000 clients, you may use:
 
 ```cs
