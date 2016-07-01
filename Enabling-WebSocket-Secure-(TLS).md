@@ -16,6 +16,8 @@ var certificate = store.Certificates[1];
 store.Close();
 ```
 
+If you find yourself in trouble trying to use your SSL certificate, please give a try to [these approaches](//stackoverflow.com/questions/18462064/associate-a-private-key-with-the-x509certificate2-class-in-net/24863777#24863777).
+
 When using TLS, is recommended to increment the number of available parallel negotiations through the [WebSocketListener options](https://github.com/vtortola/WebSocketListener/wiki/WebSocketListener-options) since TLS negotiation takes a little bit longer:
 
 ```cs
