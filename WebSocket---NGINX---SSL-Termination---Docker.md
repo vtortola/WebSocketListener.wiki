@@ -5,7 +5,7 @@ This echo server example uses [NGINX](//www.nginx.com/) to serve static files an
 
 This is a way of offloading the SSL configuration to the reverse proxy, removing that complexity from the WebSocket server.
 
-Code can be located at: 
+Code can be located at: [samples/NginxDocker](//github.com/vtortola/WebSocketListener/tree/master/samples/NginxDocker)
 
 ## Details
 
