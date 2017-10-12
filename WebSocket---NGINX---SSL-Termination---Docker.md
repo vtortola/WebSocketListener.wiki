@@ -12,7 +12,7 @@ Code can be located at: [samples/NginxDocker](//github.com/vtortola/WebSocketLis
 The demo uses two Docker containers through Docker Compose:
 
  - **websocket-app** : .NET Core 2.0 app listening on port TCP 80 for incoming `ws://` (non secure) WebSocket connections. There is no SSL provided at this point.
- - **proxy** : NGINX listening on port TCP 443 configured to serve static files (HTML, JS, CSS and images) through HTTPS, and bypass `wss://` (secure) WebSocket connections to the path `/socket' towards **websocket-app** container.
+ - **proxy** : NGINX listening on port TCP 443 configured to serve static files (HTML, JS, CSS and images) through HTTPS, and bypass `wss://` (secure) WebSocket connections to the path `/socket` towards **websocket-app** container.
 
 Docker Compose will expose the port TCP 8721, as a way to access NGINX's TCP 443.
 
